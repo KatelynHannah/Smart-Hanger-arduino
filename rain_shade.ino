@@ -19,21 +19,21 @@ unsigned long noRainStartTime = 0;  // Timer start
 unsigned long accumulatedDryTime = 0; // Time dry before interruption
 bool timerRunning = false;  // Is dry timer running
 
-// 🎨 RGB LED control
+// RGB LED control
 void setColor(int r, int g, int b) {
   digitalWrite(redPin, r ? HIGH : LOW);
   digitalWrite(greenPin, g ? HIGH : LOW);
   digitalWrite(bluePin, b ? HIGH : LOW);
 }
 
-// 🔔 Continuous beep for rain
+//  Continuous beep for rain
 void continuousBeep5s() {
   digitalWrite(buzzerPin, HIGH);
   delay(5000);
   digitalWrite(buzzerPin, LOW);
 }
 
-// 🔔 Intermittent beep for dry-confirmed state
+//  Intermittent beep for dry-confirmed state
 void intermittentBeep5s() {
   for (int i = 0; i < 5; i++) {
     digitalWrite(buzzerPin, HIGH);
@@ -66,7 +66,7 @@ void loop() {
 
   if (!finalState) {
 
-    // 🌧 RAIN DETECTED
+    //  RAIN DETECTED
     if (rainStatus == LOW) {  // Use HIGH if sensor is active HIGH
       // Pause dry timer
       if (timerRunning) {
@@ -83,7 +83,7 @@ void loop() {
       continuousBeep5s();
     }
 
-    // ☀ NO RAIN
+    //  NO RAIN
     else {
       // Resume or start timer
       if (!timerRunning) {
